@@ -43,7 +43,7 @@ with $|f(x)| \le 1$ for all $x$, and that $\lVert f \rVert_{U^{s+1}} \ge \delta$
 $\psi$ of degree $s$ such that $|\mathbb{E}_{x \in \mathbb{F}_p^n} f(x) e(-2 \pi i \psi(x)/p)| \gg \delta^{O_s(1)}$.
 -/
 @[category research open, AMS 5 11]
-theorem green_56 :
+theorem green_56.variants.finite_fields :
     answer(sorry) ↔ ∀ (s : ℕ) (hs : 1 ≤ s) (p : ℕ) [Fact p.Prime] (hp : s < p),
       ∃ (C E : ℝ), 0 < C ∧ 0 < E ∧
       ∀ (δ : ℝ) (hδ : 0 < δ)

@@ -25,14 +25,17 @@ public import FormalConjecturesUtil
 - [JT20] Jing, Yifan, and Chieu-Minh Tran. "Minimal and nearly minimal measure expansions in
   connected unimodular groups." arXiv preprint [arXiv:2006.01824](https://arxiv.org/abs/2006.01824)
   (2020).
-- [JTZ23] Jing, Yifan, Chieu-Minh Tran, and Ruixiang Zhang. "Measure doubling of small sets in
-  $\mathrm{SO}(3, \mathbb{R})$." arXiv preprint [arXiv:2304.09619](https://arxiv.org/abs/2304.09619) (2023).
+- [JTZ23a] Jing, Yifan, Chieu-Minh Tran, and Ruixiang Zhang. "A nonabelian Brunn-Minkowski
+  inequality." Geometric and Functional Analysis 33.4 (2023): 1048–1100.
+- [JTZ23b] Jing, Yifan, Chieu-Minh Tran, and Ruixiang Zhang. "Measure doubling of small sets in
+  $\mathrm{SO}(3, \mathbb{R})$." arXiv preprint [arXiv:2304.09619](https://arxiv.org/abs/2304.09619)
+  (2023).
 -/
 
 @[expose] public section
 
 open MeasureTheory Measure
-open scoped Pointwise
+open scoped MatrixGroups Pointwise
 
 namespace Green78
 
@@ -43,11 +46,15 @@ noncomputable scoped instance : MeasurableSpace SO3 := borel SO3
 
 scoped instance : BorelSpace SO3 := ⟨rfl⟩
 
+noncomputable scoped instance : MeasurableSpace SL(2, ℝ) := borel SL(2, ℝ)
+
+scoped instance : BorelSpace SL(2, ℝ) := ⟨rfl⟩
+
 /--
 Let $\varepsilon > 0$. Suppose $A \subset \mathrm{SO}(3)$ is open and has sufficiently small
 (in terms of $\varepsilon$) normalised Haar measure. Is $\mu(A \cdot A) \geq (4 - \varepsilon)\mu(A)$?
 
-Resolved positively by Jing, Tran, and Zhang [JTZ23].
+Resolved positively by Jing, Tran, and Zhang [JTZ23b].
 -/
 @[category research solved, question, AMS 22 28]
 theorem green_78 :
@@ -57,7 +64,7 @@ theorem green_78 :
   sorry
 
 /--
-Jing, Tran, and Zhang [JTZ23, Conjecture 1.3] conjecture that for any open set
+Jing, Tran, and Zhang [JTZ23b, Conjecture 1.3] conjecture that for any open set
 $A \subseteq \mathrm{SO}(3)$, $\mu(A \cdot A) \geq \min(1, 4\mu(A)(1 - \mu(A)))$, where $\mu$
 is the normalised Haar measure on $\mathrm{SO}(3)$.
 -/
@@ -90,6 +97,18 @@ theorem green_78.variants.optimal :
     ∀ (μ : Measure SO3) [IsHaarMeasure μ] [IsProbabilityMeasure μ],
       ∀ δ > (0 : ℝ), ∃ A : Set SO3,
         IsOpen A ∧ A.Nonempty ∧ μ.real A < δ ∧ μ.real (A * A) < 4 * μ.real A := by
+  sorry
+
+/--
+With $\mathrm{SO}(3)$ replaced by the noncompact group $\mathrm{SL}_2(\mathbb{R})$, a specialization
+of [JTZ23a, Corollary 1.6] to open sets (as cited in [Gr24]) shows that
+$\mu(A \cdot A) \geq 4\mu(A)$ for every open set $A \subseteq \mathrm{SL}_2(\mathbb{R})$ and Haar
+measure $\mu$.
+-/
+@[category research solved, AMS 22 28]
+theorem green_78.variants.sl2 :
+    ∀ (μ : Measure SL(2, ℝ)) [IsHaarMeasure μ] (A : Set SL(2, ℝ)),
+      IsOpen A → 4 * μ A ≤ μ (A * A) := by
   sorry
 
 end Green78

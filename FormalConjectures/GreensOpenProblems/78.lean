@@ -22,6 +22,9 @@ public import FormalConjecturesUtil
 
 *References:*
 - [Gr24] [Ben Green's Open Problem 78](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.78)
+- [JT20] Jing, Yifan, and Chieu-Minh Tran. "Minimal and nearly minimal measure expansions in
+  connected unimodular groups." arXiv preprint [arXiv:2006.01824](https://arxiv.org/abs/2006.01824)
+  (2020).
 - [JTZ23] Jing, Yifan, Chieu-Minh Tran, and Ruixiang Zhang. "Measure doubling of small sets in
   $\mathrm{SO}(3, \mathbb{R})$." arXiv preprint [arXiv:2304.09619](https://arxiv.org/abs/2304.09619) (2023).
 -/
@@ -62,6 +65,18 @@ is the normalised Haar measure on $\mathrm{SO}(3)$.
 theorem green_78.variants.strong :
     ∀ (μ : Measure SO3) [IsHaarMeasure μ] [IsProbabilityMeasure μ] (A : Set SO3),
       IsOpen A → min 1 (4 * μ.real A * (1 - μ.real A)) ≤ μ.real (A * A) := by
+  sorry
+
+/--
+Specialization of [JT20, Theorem 1.3] to open subsets of $\mathrm{SO}(3)$, as cited in [Gr24]:
+there exists $\eta \geq 10^{-12}$ such that for any open set $A \subset \mathrm{SO}(3)$ of
+sufficiently small normalised Haar measure, $\mu(A \cdot A) \geq (2 + \eta)\mu(A)$.
+-/
+@[category research solved, AMS 22 28]
+theorem green_78.variants.jing_tran :
+    ∀ (μ : Measure SO3) [IsHaarMeasure μ] [IsProbabilityMeasure μ],
+      ∃ η ≥ (10 : ℝ) ^ (-12 : ℤ), ∃ δ > (0 : ℝ), ∀ A : Set SO3,
+        IsOpen A → μ.real A < δ → (2 + η) * μ.real A ≤ μ.real (A * A) := by
   sorry
 
 end Green78

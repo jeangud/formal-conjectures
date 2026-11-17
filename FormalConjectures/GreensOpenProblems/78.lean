@@ -30,6 +30,8 @@ public import FormalConjecturesUtil
 - [JTZ23b] Jing, Yifan, Chieu-Minh Tran, and Ruixiang Zhang. "Measure doubling of small sets in
   $\mathrm{SO}(3, \mathbb{R})$." arXiv preprint [arXiv:2304.09619](https://arxiv.org/abs/2304.09619)
   (2023).
+- [Ma24] Machado, Simon. "Minimal doubling for small subsets in compact Lie groups." arXiv
+  preprint [arXiv:2401.14062](https://arxiv.org/abs/2401.14062) (2024).
 -/
 
 @[expose] public section
@@ -109,6 +111,18 @@ measure $\mu$.
 theorem green_78.variants.sl2 :
     ∀ (μ : Measure SL(2, ℝ)) [IsHaarMeasure μ] (A : Set SL(2, ℝ)),
       IsOpen A → 4 * μ A ≤ μ (A * A) := by
+  sorry
+
+/--
+The compact-set formulation of `green_78` (as stated in [JT20] and [Ma24, Theorem 1.2]): for
+every $\varepsilon > 0$, any compact set $A \subseteq \mathrm{SO}(3)$ of sufficiently small
+normalised Haar measure satisfies $\mu(A \cdot A) \geq (4 - \varepsilon)\mu(A)$.
+-/
+@[category research solved, AMS 22 28]
+theorem green_78.variants.compact :
+    ∀ (μ : Measure SO3) [IsHaarMeasure μ] [IsProbabilityMeasure μ],
+      ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ), ∀ A : Set SO3,
+        IsCompact A → μ.real A < δ → (4 - ε) * μ.real A ≤ μ.real (A * A) := by
   sorry
 
 end Green78

@@ -27,6 +27,7 @@ public import FormalConjecturesUtil
   (2020).
 - [JTZ23a] Jing, Yifan, Chieu-Minh Tran, and Ruixiang Zhang. "A nonabelian Brunn-Minkowski
   inequality." Geometric and Functional Analysis 33.4 (2023): 1048–1100.
+  arXiv preprint [arXiv:2101.07782](https://arxiv.org/abs/2101.07782).
 - [JTZ23b] Jing, Yifan, Chieu-Minh Tran, and Ruixiang Zhang. "Measure doubling of small sets in
   $\mathrm{SO}(3, \mathbb{R})$." arXiv preprint [arXiv:2304.09619](https://arxiv.org/abs/2304.09619)
   (2023).
@@ -83,9 +84,10 @@ sufficiently small normalised Haar measure, $\mu(A \cdot A) \geq (2 + \eta)\mu(A
 -/
 @[category research solved, AMS 22 28]
 theorem green_78.variants.jing_tran :
-    ∀ (μ : Measure SO3) [IsHaarMeasure μ] [IsProbabilityMeasure μ],
-      ∃ η ≥ (10 : ℝ) ^ (-12 : ℤ), ∃ δ > (0 : ℝ), ∀ A : Set SO3,
-        IsOpen A → μ.real A < δ → (2 + η) * μ.real A ≤ μ.real (A * A) := by
+    ∃ η ≥ (10 : ℝ) ^ (-12 : ℤ),
+      ∀ (μ : Measure SO3) [IsHaarMeasure μ] [IsProbabilityMeasure μ],
+        ∃ δ > (0 : ℝ), ∀ A : Set SO3,
+          IsOpen A → μ.real A < δ → (2 + η) * μ.real A ≤ μ.real (A * A) := by
   sorry
 
 /--
@@ -114,8 +116,8 @@ theorem green_78.variants.sl2 :
   sorry
 
 /--
-The compact-set formulation of `green_78` (as stated in [JT20] and [Ma24, Theorem 1.2]): for
-every $\varepsilon > 0$, any compact set $A \subseteq \mathrm{SO}(3)$ of sufficiently small
+The compact-set formulation of `green_78` (as stated in [Ma24, Conjecture 1.1, Theorem 1.2]):
+for every $\varepsilon > 0$, any compact set $A \subseteq \mathrm{SO}(3)$ of sufficiently small
 normalised Haar measure satisfies $\mu(A \cdot A) \geq (4 - \varepsilon)\mu(A)$.
 -/
 @[category research solved, AMS 22 28]

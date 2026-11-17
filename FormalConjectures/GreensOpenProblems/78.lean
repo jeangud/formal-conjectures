@@ -79,4 +79,17 @@ theorem green_78.variants.jing_tran :
         IsOpen A → μ.real A < δ → (2 + η) * μ.real A ≤ μ.real (A * A) := by
   sorry
 
+/--
+Nothing better than the factor $4$ in `green_78` is possible, as seen by considering small
+neighbourhoods of a $1$-dimensional subgroup [Gr24]: for every $\delta > 0$, there exists a
+nonempty open set $A \subset \mathrm{SO}(3)$ with $\mu(A) < \delta$ such that
+$\mu(A \cdot A) < 4\mu(A)$.
+-/
+@[category research solved, AMS 22 28]
+theorem green_78.variants.optimal :
+    ∀ (μ : Measure SO3) [IsHaarMeasure μ] [IsProbabilityMeasure μ],
+      ∀ δ > (0 : ℝ), ∃ A : Set SO3,
+        IsOpen A ∧ A.Nonempty ∧ μ.real A < δ ∧ μ.real (A * A) < 4 * μ.real A := by
+  sorry
+
 end Green78

@@ -55,9 +55,13 @@ scoped instance : BorelSpace SL(2, ℝ) := ⟨rfl⟩
 
 /--
 Let $\varepsilon > 0$. Suppose $A \subset \mathrm{SO}(3)$ is open and has sufficiently small
-(in terms of $\varepsilon$) normalised Haar measure. Is $\mu(A \cdot A) \geq (4 - \varepsilon)\mu(A)$?
+(in terms of $\varepsilon$) normalised Haar measure. Is $\mu(A \cdot A) \geqslant (4 - \varepsilon)\mu(A)$?
 
-Resolved positively by Jing, Tran, and Zhang [JTZ23b].
+Following [JTZ23b, Theorem 1.1], we read "sufficiently small (in terms of $\varepsilon$) normalised
+Haar measure" as the existence of a threshold $\delta > 0$ such that the bound holds whenever
+$\mu(A) < \delta$.
+
+The original question has been resolved positively by Jing, Tran and Zhang [JTZ23b].
 -/
 @[category research solved, question, AMS 22 28]
 theorem green_78 :
@@ -67,9 +71,8 @@ theorem green_78 :
   sorry
 
 /--
-Jing, Tran, and Zhang [JTZ23b, Conjecture 1.3] conjecture that for any open set
-$A \subseteq \mathrm{SO}(3)$, $\mu(A \cdot A) \geq \min(1, 4\mu(A)(1 - \mu(A)))$, where $\mu$
-is the normalised Haar measure on $\mathrm{SO}(3)$.
+They [JTZ23b, Conjecture 1.3] make the rather precise conjecture that in fact
+$\mu(A \cdot A) \geqslant \min(1, 4\mu(A)(1 - \mu(A)))$.
 -/
 @[category research open, AMS 22 28]
 theorem green_78.variants.strong :
@@ -78,9 +81,8 @@ theorem green_78.variants.strong :
   sorry
 
 /--
-Specialization of [JT20, Theorem 1.3] to open subsets of $\mathrm{SO}(3)$, as cited in [Gr24]:
-there exists $\eta \geq 10^{-12}$ such that for any open set $A \subset \mathrm{SO}(3)$ of
-sufficiently small normalised Haar measure, $\mu(A \cdot A) \geq (2 + \eta)\mu(A)$.
+Jing and Tran [JT20, Theorem 1.3] obtained the bound $\mu(A \cdot A) \geqslant (2 + \eta)\mu(A)$,
+provided that $\mu(A)$ is sufficiently small, where $\eta \sim 10^{-12}$.
 -/
 @[category research solved, AMS 22 28]
 theorem green_78.variants.jing_tran :
@@ -91,10 +93,8 @@ theorem green_78.variants.jing_tran :
   sorry
 
 /--
-Nothing better than the factor $4$ in `green_78` is possible, as seen by considering small
-neighbourhoods of a $1$-dimensional subgroup [Gr24]: for every $\delta > 0$, there exists a
-nonempty open set $A \subset \mathrm{SO}(3)$ with $\mu(A) < \delta$ such that
-$\mu(A \cdot A) < 4\mu(A)$.
+Nothing better is possible, as follows by considering small neighbourhoods of a $1$-dimensional
+subgroup.
 -/
 @[category research solved, AMS 22 28]
 theorem green_78.variants.optimal :
@@ -104,10 +104,9 @@ theorem green_78.variants.optimal :
   sorry
 
 /--
-With $\mathrm{SO}(3)$ replaced by the noncompact group $\mathrm{SL}_2(\mathbb{R})$, a specialization
-of [JTZ23a, Corollary 1.6] to open sets (as cited in [Gr24]) shows that
-$\mu(A \cdot A) \geq 4\mu(A)$ for every open set $A \subseteq \mathrm{SL}_2(\mathbb{R})$ and Haar
-measure $\mu$.
+Interestingly, the question becomes easier in noncompact groups. For example, with $\mathrm{SO}(3)$
+replaced by $\mathrm{SL}_2(\mathbb{R})$, it is shown in [JTZ23a] that
+$\mu(A \cdot A) \geqslant 4\mu(A)$.
 -/
 @[category research solved, AMS 22 28]
 theorem green_78.variants.sl2 :
@@ -116,9 +115,11 @@ theorem green_78.variants.sl2 :
   sorry
 
 /--
-The compact-set formulation of `green_78` (as stated in [Ma24, Conjecture 1.1, Theorem 1.2]):
-for every $\varepsilon > 0$, any compact set $A \subseteq \mathrm{SO}(3)$ of sufficiently small
-normalised Haar measure satisfies $\mu(A \cdot A) \geq (4 - \varepsilon)\mu(A)$.
+Machado [Ma24] subsequently obtained a rather precise result in an arbitrary compact connected Lie
+group.
+
+Specialized to $\mathrm{SO}(3)$ [Ma24, Theorem 1.2], every compact $A \subseteq \mathrm{SO}(3)$ of
+sufficiently small normalised Haar measure satisfies $\mu(A \cdot A) \geqslant (4 - \varepsilon)\mu(A)$.
 -/
 @[category research solved, AMS 22 28]
 theorem green_78.variants.compact :
